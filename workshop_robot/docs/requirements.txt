@@ -1,0 +1,129 @@
+# Dependencies สำหรับ Workshop E2E Testing
+
+## 📦 Required Packages
+
+### Robot Framework Core
+robotframework>=7.0.0
+
+### Browser Automation
+robotframework-browser>=18.0.0
+
+### Date/Time Library
+robotframework-datetime>=0.1.0
+
+### Python Core Libraries
+robotframework-pythonlibcore>=4.0.0
+
+---
+
+## 📝 Installation Instructions
+
+### Windows (PowerShell)
+```powershell
+# ติดตั้ง packages
+pip install -r requirements_workshop.txt
+
+# ติดตั้ง Playwright browsers
+rfbrowser init
+
+# ตรวจสอบการติดตั้ง
+robot --version
+python --version
+```
+
+### macOS/Linux (Terminal)
+```bash
+# ติดตั้ง packages
+pip3 install -r requirements_workshop.txt
+
+# ติดตั้ง Playwright browsers
+rfbrowser init
+
+# ตรวจสอบการติดตั้ง
+robot --version
+python3 --version
+```
+
+---
+
+## 🔧 Optional Packages (สำหรับ Advanced Workshop)
+
+หากต้องการใช้ฟีเจอร์เพิ่มเติม ให้ติดตั้ง:
+
+```bash
+# สำหรับ API Testing
+pip install robotframework-requests>=0.9.0
+
+# สำหรับ Database Testing
+pip install robotframework-databaselibrary>=1.4
+
+# สำหรับ Selenium (ถ้าต้องการใช้ร่วมกับ Playwright)
+pip install robotframework-seleniumlibrary>=6.0.0
+```
+
+---
+
+## ✅ Verification
+
+หลังติดตั้งแล้ว ตรวจสอบว่า package ทั้งหมดติดตั้งสำเร็จ:
+
+```powershell
+# แสดง Robot Framework version
+robot --version
+
+# แสดง installed libraries
+pip list | findstr robot
+
+# ทดสอบ import Browser Library
+python -c "from Browser import Browser; print('✅ Browser Library OK')"
+```
+
+---
+
+## 🎯 Minimum Requirements
+
+- **Python:** 3.11 หรือสูงกว่า
+- **RAM:** 4 GB ขึ้นไป
+- **Disk Space:** 500 MB สำหรับ dependencies + browsers
+- **OS:** Windows 10/11, macOS 11+, Ubuntu 20.04+
+
+---
+
+## 🐛 Troubleshooting
+
+### ปัญหา: `rfbrowser: command not found`
+**แก้ไข:**
+```bash
+# Windows
+python -m Browser.entry init
+
+# macOS/Linux
+python3 -m Browser.entry init
+```
+
+### ปัญหา: Permission denied (macOS/Linux)
+**แก้ไข:**
+```bash
+pip3 install --user -r requirements_workshop.txt
+```
+
+### ปัญหา: Playwright browsers ไม่ติดตั้ง
+**แก้ไข:**
+```bash
+# ลบ cache และติดตั้งใหม่
+rfbrowser clean-node
+rfbrowser init
+```
+
+---
+
+## 📚 Related Documentation
+
+- Robot Framework: https://robotframework.org/
+- Browser Library: https://marketsquare.github.io/robotframework-browser/
+- Playwright: https://playwright.dev/
+
+---
+
+**สำหรับ:** Workshop E2E Testing with Robot Framework + Playwright  
+**อัพเดท:** November 26, 2025
